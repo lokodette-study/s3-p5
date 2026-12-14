@@ -3,10 +3,12 @@ import type { SimulatorState, CognitiveProfile } from "../types/simulator";
 export function calculateCognitiveProfile(
   state: SimulatorState,
 ): CognitiveProfile {
+
   // TRIN 1: Intrinsic load (Blå søjle)
   const schemaFactor = 1 - state.priorKnowledge / 200;
   const aiRelief =
     state.aiApproach === "resistance"
+    
       ? 1 // Ingen AI-aflastning ved resistance
       : 1 - state.aiAssistance / 200;
 

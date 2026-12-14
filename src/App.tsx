@@ -3,6 +3,9 @@ import "./App.css";
 import { calculateCognitiveProfile } from "./logic/calculateCognitiveProfile";
 
 function App() {
+  const [aiApproach, setAiApproach] = useState<
+  "resistance" | "scaffolding" | "displacement"
+>("scaffolding");
   const [taskDifficulty, setTaskDifficulty] = useState(5);
   const [priorKnowledge, setPriorKnowledge] = useState(10);
   const [aiAssistance, setAiAssistance] = useState(30);
@@ -23,18 +26,21 @@ function App() {
     (organizationalNoise ? 15 : 0) +
     (innerNoise ? 15 : 0);
   const profile = calculateCognitiveProfile({
-  taskDifficulty: taskDifficulty,
-  aiAssistance: aiAssistance,    
-  metacognitionLevel: metacognitionLevel,
-  noise: noise,
-  aiApproach: "scaffolding",
-  priorKnowledge: priorKnowledge,
+    taskDifficulty: taskDifficulty,
+    aiAssistance: aiAssistance,    
+    metacognitionLevel: metacognitionLevel,
+    noise: noise,
+    aiApproach: aiApproach,
+    priorKnowledge: priorKnowledge,
   });
 
   return (
     <>
       <h1>Cognitive Load Simulator</h1>
           <p>Intrinsic: {profile.intrinsic}</p>
+          <p>Extraneous: {profile.extraneous}</p>
+          <p>Germane: {profile.germane}</p>
+          <p>TotalLoad: {profile.totalLoad}</p>
 
       <h2>Opgavens sværhedsgrad</h2>
         <input
@@ -128,8 +134,17 @@ function App() {
           onChange={(e) => setInnerNoise(e.target.checked)}
         />
         Indre støj
-                     
- 
+
+          <button onClick={() => setAiApproach("resistance")}>
+            Resistance
+          </button>
+          <button onClick={() => setAiApproach("scaffolding")}>
+            Scaffolding
+          </button>
+          <button onClick={() => setAiApproach("displacement")}>
+            Displacement
+          </button>
+
     </>
   );
 }
