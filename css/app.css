@@ -1,0 +1,80 @@
+:root {
+  --color-intrinsic: #1d9579;
+  --color-extraneous: #555555;
+  --color-germane: #222222;
+  --color-totalLoad: #8ad120;
+  --color-overload:#ff0000;
+}
+
+h1 {
+  line-height: 1.1;
+}
+
+p {
+  color: #222222;
+}
+
+.memory {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  height: 400px;
+  width: 150px;
+  margin-block-start: 2rem;
+  border: 1px solid #cccccc;
+  margin-inline: auto;
+}
+.memory::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  border-top: 2px dashed var(--color-overload);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bar {
+  width: 100%;
+  flex-shrink: 0;
+}
+.bar--intrinsic {
+  background: var(--color-intrinsic);
+}
+.bar--extraneous {
+  background: var(--color-extraneous);
+}
+.bar--germane {
+  background: var(--color-germane);
+}
+
+.noise {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.5rem 1rem;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.noise label {
+  grid-column: span 2;
+}
+.noise label:first-child {
+  grid-column: 2/span 2;
+}
+
+.result {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+.ai-approach {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.ai-approach .is-active {
+  background: var(--color-intrinsic);
+  color: #ffffff;
+}/*# sourceMappingURL=app.css.map */
