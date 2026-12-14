@@ -11,9 +11,10 @@
   display: flex;
   flex-direction: column-reverse;
   height: 400px;
-  width: 50px;
+  width: 150px;
+  margin-block-start:400px;
   border: 1px solid #ff0000;
-
+  margin-inline: auto;
   // Kapacitetsloft: ligger foran søjlerne
   //AI Claude: Hjælp til at få linjen foran søjlerne
   &::after {
