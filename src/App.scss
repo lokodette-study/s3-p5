@@ -1,0 +1,47 @@
+:root {
+  --color-intrinsic: #1d9579;
+  --color-extraneous: #555555; 
+  --color-germane: #222222;
+  --color-totalLoad: #8ad120;
+  --color-overload:#ff0000;
+}
+
+.memory {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  height: 400px;
+  width: 50px;
+  border: 1px solid #ff0000;
+
+  // Kapacitetsloft: ligger foran søjlerne
+  //AI Claude: Hjælp til at få linjen foran søjlerne
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    border-top: 2px dashed var(--color-overload);
+    z-index: 1;
+    pointer-events: none;
+  
+  }
+}
+
+.bar {
+  width: 100%;
+  flex-shrink: 0;
+
+  &--intrinsic {
+    background: var(--color-intrinsic);
+    }
+  &--extraneous {
+  background: var(--color-extraneous);  
+  }
+  &--germane {
+    background: var(--color-germane);
+  } 
+
+}
+
+
