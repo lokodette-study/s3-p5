@@ -6,6 +6,9 @@ interface LoadChartProps {
   profile: CognitiveProfile;
 }
 
+// Tallene på skalaen ved siden af bægeret
+const SCALE_STEPS = [0, 50, 100, 150];
+
 // Omregner en værdi til procent af bægerets højde
 function toPercent(value: number): string {
   return `${(value / CHART_MAX) * 100}%`;
@@ -30,7 +33,12 @@ export function LoadChart({ profile }: LoadChartProps) {
         />
         <div
           className="vessel__layer vessel__layer--extraneous"
-          style={{ height: toPercent(profile.extraneous) }}
+          style={{ height: toPercent(profile.noiseLoad) }}
+        />
+        {/* AI's nye arbejdsbyrde: samme farve som støj, men stribet */}
+        <div
+          className="vessel__layer vessel__layer--ai-overhead"
+          style={{ height: toPercent(profile.aiOverhead) }}
         />
         <div
           className="vessel__layer vessel__layer--germane"
@@ -38,6 +46,15 @@ export function LoadChart({ profile }: LoadChartProps) {
         />
       </div>
       <figcaption className="vessel__capacity-label">Din kapacitet</figcaption>
+
+      {/* Skala som på et måleinstrument */}
+      <div className="vessel__scale" aria-hidden="true">
+        {SCALE_STEPS.map((step) => (
+          <span key={step} className="vessel__tick" style={{ bottom: toPercent(step) }}>
+            {step}
+          </span>
+        ))}
+      </div>
     </figure>
   );
 }

@@ -1,50 +1,41 @@
 import { ZONES } from "../data/options";
-import { WORKING_MEMORY_CAPACITY } from "../logic/constants";
-import type { CognitiveProfile, ZoneKey } from "../types/simulator";
+import type { Feedback } from "../logic/getFeedback";
+import type { ZoneKey } from "../types/simulator";
 
 interface ResultSummaryProps {
-  profile: CognitiveProfile;
   zone: ZoneKey;
+  feedback: Feedback; // Gode valg og råd, der passer til dine indstillinger
 }
 
-// Lagene i bægeret – samme rækkefølge som oppefra og ned
-const LAYERS: {
-  key: "germane" | "extraneous" | "intrinsic";
-  name: string;
-  description: string;
-}[] = [
-  { key: "germane", name: "Germane", description: "Læring og forståelse" },
-  { key: "extraneous", name: "Extraneous", description: "Støj og forstyrrelser" },
-  { key: "intrinsic", name: "Intrinsic", description: "Opgavens egen sværhed" },
-];
-
-export function ResultSummary({ profile, zone }: ResultSummaryProps) {
-  const isOverloaded = profile.totalLoad > WORKING_MEMORY_CAPACITY;
-
+// Forklaring af zonen + gode valg og råd.
+// Zonens navn og procenten står i status-pillen over bægeret.
+export function ResultSummary({ zone, feedback }: ResultSummaryProps) {
   return (
-    <div className="readout">
-      <p className={`readout__load ${isOverloaded ? "is-overloaded" : ""}`}>
-        Din arbejdshukommelse er fyldt{" "}
-        <strong className="readout__number">{profile.totalLoad} %</strong>
-      </p>
+    <div className="feedback" aria-live="polite">
+      <p className="feedback__summary">{ZONES[zone].summary}</p>
 
-      {/* aria-live: skærmlæsere læser zonen op, når den ændrer sig */}
-      <div className="zone" data-zone={zone} aria-live="polite">
-        <p className="zone__label">{ZONES[zone].label}</p>
-        <p className="zone__advice">{ZONES[zone].advice}</p>
+      {/* Gode valg vises kun, hvis der er nogen */}
+      {feedback.praise.length > 0 && (
+        <div className="feedback__group">
+          <p className="feedback__title">Du har truffet nogle gode valg</p>
+          <ul className="feedback__list feedback__list--praise">
+            {feedback.praise.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div className="feedback__group">
+        <p className="feedback__title">
+          {feedback.advice.length === 1 ? "Et godt råd" : "Gode råd"}
+        </p>
+        <ul className="feedback__list">
+          {feedback.advice.map((text) => (
+            <li key={text}>{text}</li>
+          ))}
+        </ul>
       </div>
-
-      <dl className="legend">
-        {LAYERS.map((layer) => (
-          <div key={layer.key} className={`legend__row legend__row--${layer.key}`}>
-            <dt className="legend__name">
-              {layer.name}
-              <span className="legend__description">{layer.description}</span>
-            </dt>
-            <dd className="legend__value">{profile[layer.key]}</dd>
-          </div>
-        ))}
-      </dl>
     </div>
   );
 }

@@ -6,6 +6,7 @@ interface ApproachSelectorProps {
   onChange: (approach: AIApproach) => void;
 }
 
+// De tre AI-tilgange som knapper. Forklaringen af den valgte står i ApproachDetails.
 export function ApproachSelector({ value, onChange }: ApproachSelectorProps) {
   return (
     <div className="approach" role="group" aria-label="Hvordan bruger du AI?">

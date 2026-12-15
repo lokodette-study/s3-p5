@@ -2,63 +2,463 @@
 // Variabler kun til SCSS
 // ==========================================================
 $glass-width: 168px;
-$glass-height: 440px;
+$glass-height: 400px; // Bægerets højde i scenen
 $breakpoint: 900px;
+$wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
 
 // ==========================================================
 // Sidens ramme
 // ==========================================================
 .app {
-  max-width: 1180px;
+  max-width: 1440px; // Fylder mere af bredden
   margin-inline: auto;
-  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2.5rem) 4rem;
+  padding: clamp(1rem, 2.5vw, 2rem) clamp(1rem, 4vw, 2.5rem) 4rem;
 
   &__header {
-    max-width: 38rem;
-    margin-block-end: clamp(2rem, 5vw, 3.5rem);
+    max-width: 100%;
+    margin-block-end: 1.5rem;
   }
 
   &__title {
     font-family: var(--font-display);
-    font-size: clamp(2.4rem, 6vw, 4.25rem);
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.035em;
     font-variation-settings: "wdth" 85; // Lidt smallere bogstaver
   }
 
-  &__intro {
-    margin-block-start: 1rem;
-    font-size: 1.125rem;
-    color: var(--muted);
+  &__glossary-link {
+    white-space: nowrap;
+    font-weight: 700;
+    color: var(--germane);
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
   }
 
-  &__main {
-    display: grid;
-    gap: 2.5rem;
+  &__intro {
+    margin-block-start: 0.5rem;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+}
 
-    @media (min-width: $breakpoint) {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      align-items: start;
-      gap: 4rem;
+
+
+// ==========================================================
+// Situationer: kompakte chips med ikon
+// ==========================================================
+.scenarios {
+  display: grid;
+  gap: 0.625rem;
+  margin-block-end: 1.75rem;
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem 0.5rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+
+    &:hover {
+      border-color: var(--ink);
     }
+
+    &.is-active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--surface);
+    }
+  }
+
+  &__icon {
+    font-size: 1.125rem;
+    line-height: 1;
+  }
+
+  &__status {
+    font-size: 0.9375rem;
+    color: var(--muted);
   }
 }
 
 // ==========================================================
-// Venstre side: bæger + aflæsning
+// Modellen: kontrolpanel → scene → hvad betyder det?
 // ==========================================================
-.stage {
+.model {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-areas:
+    "controls"
+    "scene"
+    "result";
+
+  @media (min-width: 800px) {
+    grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr);
+    grid-template-areas:
+      "controls scene"
+      "controls result";
+    align-items: start;
+  }
+
+  @media (min-width: $wide) {
+    grid-template-columns: minmax(18rem, 22rem) auto minmax(0, 1fr);
+    grid-template-areas: "controls scene result";
+  }
+
+  &__controls {
+    grid-area: controls;
+    display: grid;
+    padding: 0.25rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  &__result {
+    grid-area: result;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+}
+
+// ---------- Én sektion i kontrolpanelet ----------
+.layer-band {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1.25rem;
+
+  & + & {
+    border-top: 1px solid var(--line);
+  }
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  &__value {
+    margin-inline-start: auto; // Skubber tallet helt til højre
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__controls {
+    display: grid;
+    gap: 1.125rem;
+  }
+}
+
+// Lille farveprik, der kobler sektionen til laget i bægeret
+.layer-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--intrinsic);
+
+  &--extraneous {
+    background: var(--extraneous);
+  }
+  &--germane {
+    background: var(--germane);
+  }
+}
+
+// ---------- (i)-knap med forklaring ----------
+.info-toggle {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--muted);
+  cursor: pointer;
+
+  &:hover,
+  &.is-open {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  &__text {
+    flex-basis: 100%; // Står på sin egen linje under overskriften
+    order: 1; // ...og altid sidst, så tallet bliver oppe ved navnet
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+}
+
+// ==========================================================
+// Scenen: simulatorens "motor"
+// ==========================================================
+.scene {
+  grid-area: scene;
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem 1.5rem 2rem;
+  border: 1px solid var(--ink); // Lidt kraftigere kant: scenen er instrumentet
+  border-radius: 8px;
+  background: var(--surface);
+
+  &__models {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem 0.5rem;
+  }
+
+  &__label {
+    margin-block-end: 0.75rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+}
+
+// ---------- Status-pille ----------
+.status {
   display: flex;
   flex-wrap: wrap;
-  gap: 2rem;
-  align-items: flex-end;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
 
-  @media (min-width: $breakpoint) {
-    position: sticky; // Bliver stående, mens man scroller i indstillingerne
-    top: 2rem;
-    flex-direction: column;
-    align-items: flex-start;
+  &__pill {
+    --pill-color: var(--intrinsic);
+    --pill-bg: rgba(14, 124, 123, 0.14);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 1rem 0.5rem 0.5rem;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--pill-color);
+    transition: background-color 0.3s, color 0.3s;
+
+    &[data-zone="overloadedLearning"] {
+      --pill-color: #8a5a10; // Mørkere rav, så teksten er let at læse
+      --pill-bg: rgba(227, 155, 45, 0.22);
+    }
+    &[data-zone="understimulated"] {
+      --pill-color: var(--muted);
+      --pill-bg: rgba(93, 101, 132, 0.14);
+    }
+    &[data-zone="overloaded"] {
+      --pill-color: #b4262b;
+      --pill-bg: rgba(229, 72, 77, 0.16);
+    }
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--pill-color);
+    color: var(--surface);
+    font-size: 0.875rem;
+  }
+
+  &__load {
+    padding-inline-start: 0.625rem;
+    border-inline-start: 1px solid currentColor;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Lille sekundær badge ved siden af pillen
+  &__warning {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid #c98a24;
+    border-radius: 999px;
+    background: rgba(227, 155, 45, 0.12);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #8a5a10;
+  }
+}
+
+// ==========================================================
+// Hvad betyder det? (feedback + fold-ud)
+// ==========================================================
+.feedback {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+
+  &__summary {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  &__group {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  &__title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  &__list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-inline-start: 1.1rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+
+    li::marker {
+      color: var(--muted);
+    }
+
+    // Gode valg får et flueben i stedet for en prik
+    &--praise {
+      list-style: none;
+      padding-inline-start: 0;
+
+      li {
+        position: relative;
+        padding-inline-start: 1.5rem;
+
+        &::before {
+          content: "✓";
+          position: absolute;
+          left: 0;
+          font-weight: 700;
+          color: var(--intrinsic);
+        }
+      }
+    }
+  }
+}
+
+// ---------- Fold-ud (accordion) ----------
+.disclosure {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+
+  &__summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    // Plus, der bliver til kryds
+    &::after {
+      content: "+";
+      margin-inline-start: auto;
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      line-height: 1;
+      color: var(--muted);
+      transition: rotate 0.2s;
+    }
+  }
+
+  &[open] &__summary::after {
+    rotate: 45deg;
+  }
+
+  &__value {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(227, 155, 45, 0.22);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: #8a5a10;
+  }
+
+  &__body {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0 1.25rem 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  &__lead {
+    font-weight: 700;
+  }
+
+  &__list {
+    display: grid;
+    gap: 0.375rem;
+    margin: 0;
+    padding-inline-start: 1.1rem;
+  }
+
+  &__defs {
+    display: grid;
+    gap: 0.5rem;
+
+    dt {
+      font-weight: 700;
+    }
+    dd {
+      color: var(--muted);
+    }
   }
 }
 
@@ -67,7 +467,8 @@ $breakpoint: 900px;
   position: relative;
   width: $glass-width;
   height: $glass-height;
-  margin-inline-end: 7rem; // Plads til "Din kapacitet"-teksten
+  margin-inline-start: 2.25rem; // Plads til skalaen
+  margin-inline-end: 6.5rem; // Plads til "Din kapacitet"-teksten
 
   &__glass {
     position: relative;
@@ -126,6 +527,14 @@ $breakpoint: 900px;
     &--germane {
       background: var(--germane);
     }
+    // AI's nye arbejdsbyrde: rav-striber, så den ligner støj, men kan skelnes
+    &--ai-overhead {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--extraneous) 0 6px,
+        #f3c77d 6px 12px
+      );
+    }
 
     // Tynd lys kant mellem lagene (vises ikke, når et lag er tomt)
     & + & {
@@ -144,149 +553,184 @@ $breakpoint: 900px;
     white-space: nowrap;
   }
 
+  // Skala til venstre for glasset, som på et måleinstrument
+  &__scale {
+    position: absolute;
+    inset-block: 0;
+    right: calc(100% + 0.5rem);
+    width: 2rem;
+  }
+
+  &__tick {
+    position: absolute;
+    right: 0;
+    transform: translateY(50%);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+
+    // Lille streg ind mod glasset
+    &::after {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 1px;
+      margin-inline-start: 4px;
+      vertical-align: middle;
+      background: var(--muted);
+    }
+  }
+
   // Når bægeret løber over, bliver kanten rød
   &.is-overloaded &__glass {
     border-color: var(--overload);
   }
 }
 
-// ---------- Aflæsning ----------
-.readout {
-  flex: 1 1 16rem;
-  display: grid;
-  gap: 1.5rem;
-  max-width: 26rem;
 
-  &__load {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
 
-    &.is-overloaded {
-      color: var(--overload);
-    }
-  }
-
-  &__number {
-    font-weight: 800;
-    font-variant-numeric: tabular-nums; // Tallene "hopper" ikke, når de ændrer sig
-  }
-}
-
-// ---------- Zone + råd ----------
-.zone {
-  --zone-color: var(--intrinsic);
-  padding: 1rem 1.25rem;
-  border-inline-start: 5px solid var(--zone-color);
-  border-radius: 4px 14px 14px 4px;
-  background: var(--surface);
-
-  &[data-zone="overloadedLearning"] {
-    --zone-color: var(--extraneous);
-  }
-  &[data-zone="understimulated"] {
-    --zone-color: var(--muted);
-  }
-  &[data-zone="overloaded"] {
-    --zone-color: var(--overload);
-  }
-
-  &__label {
-    font-weight: 700;
-    color: var(--zone-color);
-  }
-
-  &__advice {
-    margin-block-start: 0.25rem;
-    color: var(--ink);
-  }
-}
-
-// ---------- Forklaring af lagene ----------
-.legend {
+// ---------- Langtidshukommelsen ----------
+.ltm {
+  width: 230px;
   display: grid;
   gap: 0.75rem;
 
-  &__row {
-    --swatch: var(--intrinsic);
-    display: grid;
-    grid-template-columns: 14px 1fr auto;
-    gap: 0.75rem;
-    align-items: start;
-
-    // Farveprik foran hvert lag
-    &::before {
-      content: "";
-      width: 14px;
-      height: 14px;
-      margin-block-start: 0.2rem;
-      border-radius: 4px;
-      background: var(--swatch);
-    }
-
-    &--extraneous {
-      --swatch: var(--extraneous);
-    }
-    &--germane {
-      --swatch: var(--germane);
-    }
-  }
-
-  &__name {
+  &__title {
+    font-family: var(--font-display);
     font-weight: 700;
+    padding-inline-start: 4rem; // Flugter med ovalen, ikke med pilen
   }
 
-  &__description {
+  // Prikker, der løber langs indkodnings-pilen
+  &__flow-dot {
+    fill: var(--germane);
+
+    // Ingen bevægelse for dem, der har slået animationer fra
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
+
+  &__svg {
     display: block;
-    font-weight: 400;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  &__area {
+    fill: var(--surface);
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+
+  // Indkodnings-pilen
+  &__arrow {
+    fill: none;
+    stroke: var(--germane);
+    stroke-linecap: round;
+    transition: stroke-width 0.4s;
+
+    &.is-idle {
+      stroke: var(--line);
+      stroke-dasharray: 4 5;
+    }
+  }
+
+  &__arrow-head {
+    fill: none;
+    stroke: var(--germane);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__arrow-label {
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--germane);
+  }
+
+  // Stregerne mellem prikkerne
+  &__link {
+    stroke: var(--line);
+    stroke-width: 2;
+    stroke-dasharray: 3 4;
+    transition: stroke 0.3s;
+
+    &.is-on {
+      stroke: var(--ink);
+      stroke-dasharray: none;
+      stroke-linecap: round;
+      // Tykkelse og synlighed kommer fra React (style), så stien kan "trædes fast"
+      transition: stroke 0.3s, stroke-width 0.4s, opacity 0.4s;
+    }
+    &.is-on.is-new {
+      stroke: var(--germane);
+    }
+    // Svag sti: græsset er kun lige blevet trådt ned
+    &.is-on.is-faint {
+      stroke-dasharray: 5 4;
+    }
+  }
+
+  // Prikkerne
+  &__node {
+    transform-box: fill-box; // Så scale vokser ud fra prikkens midte
+    transform-origin: center;
+    transition: fill 0.3s, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+
+    &--off {
+      fill: var(--surface);
+      stroke: var(--line);
+      stroke-width: 2;
+      transform: scale(0.6);
+    }
+    &--known {
+      fill: var(--ink);
+    }
+    &--new {
+      fill: var(--germane);
+    }
+  }
+
+  // Forklaring under figuren
+  &__legend {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0 0 0 4rem;
+    list-style: none;
     font-size: 0.875rem;
     color: var(--muted);
   }
 
-  &__value {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-}
-
-// ==========================================================
-// Højre side: indstillinger
-// ==========================================================
-.controls {
-  display: grid;
-  background: var(--surface);
-  border-radius: 24px;
-  padding-inline: clamp(1.25rem, 3vw, 2rem);
-}
-
-.control-group {
-  display: grid;
-  gap: 1.25rem;
-  padding-block: 1.75rem;
-
-  & + & {
-    border-top: 1px solid var(--line);
-  }
-
-  &__title {
-    font-family: var(--font-display);
-    font-size: 1.375rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-
-  &__description {
+  &__note {
+    padding-inline-start: 4rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
     color: var(--muted);
   }
 
-  &__body {
-    display: grid;
-    gap: 1.5rem;
+  &__legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+    &--new::before {
+      background: var(--germane);
+    }
   }
 }
+
+
 
 // ---------- Slider ----------
 .slider {
@@ -306,8 +750,8 @@ $breakpoint: 900px;
   &__value {
     min-width: 3ch;
     text-align: end;
-    font-family: var(--font-display);
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
 
@@ -315,7 +759,7 @@ $breakpoint: 900px;
     --fill: 50%;
     appearance: none;
     width: 100%;
-    height: 8px;
+    height: 10px; // Tykkere og mere taktil
     margin: 0.5rem 0;
     border-radius: 999px;
     // Sporet er farvet op til værdien (--fill kommer fra React)
@@ -329,8 +773,8 @@ $breakpoint: 900px;
     // Håndtaget – skal skrives to gange, fordi browserne bruger forskellige navne
     &::-webkit-slider-thumb {
       appearance: none;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: var(--surface);
       border: 4px solid var(--ink);
@@ -350,23 +794,28 @@ $breakpoint: 900px;
   }
 }
 
-// ---------- AI-tilgang (segmenteret knap) ----------
+
+
+// ---------- AI-tilgang: tre knapper under hinanden ----------
 .approach {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  padding: 4px;
-  border-radius: 16px;
-  background: var(--paper);
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
 
   &__button {
-    display: grid;
-    gap: 0.125rem;
-    padding: 0.75rem 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    padding: 0.45rem 0.75rem;
     border: none;
-    border-radius: 12px;
+    border-radius: 5px;
     background: transparent;
-    text-align: center;
+    text-align: start;
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s;
 
@@ -386,47 +835,204 @@ $breakpoint: 900px;
 
   &__description {
     font-size: 0.8125rem;
-    line-height: 1.3;
     opacity: 0.75;
-  }
-
-  @media (max-width: 480px) {
-    grid-template-columns: 1fr;
   }
 }
 
-// ---------- Støj-chips ----------
+
+// ---------- Støj: sammenfoldet menu ----------
 .noise {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0;
-  border: none;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
 
-  &__chip {
-    padding: 0.5rem 1rem;
-    border: 2px solid var(--line);
-    border-radius: 999px;
+  &__summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
     cursor: pointer;
-    user-select: none;
-    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    list-style: none;
 
-    &:hover {
-      border-color: var(--extraneous);
+    &::-webkit-details-marker {
+      display: none;
     }
 
-    // Når checkboxen indeni er slået til
+    &::after {
+      content: "▾";
+      color: var(--muted);
+      transition: rotate 0.2s;
+    }
+  }
+
+  &[open] &__summary::after {
+    rotate: 180deg;
+  }
+
+  &__summary-label {
+    font-weight: 700;
+  }
+
+  &__summary-count {
+    margin-inline-start: auto;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  // Hvor meget støjen fylder – samme tal som i bægeret
+  &__summary-load {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #8a5a10;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0 0.875rem 0.875rem;
+    border: none;
+  }
+
+  &__chip {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.9375rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s, border-color 0.2s;
+
+    &:hover {
+      border-color: var(--ink);
+    }
+
+    // Valgt støj: neutral og mørk – farven hører til i bægeret
     &:has(input:checked) {
-      background: var(--extraneous);
-      border-color: var(--extraneous);
-      color: var(--ink);
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
       font-weight: 700;
     }
 
-    // Fokusmarkering flyttes ud på selve chippen
     &:has(input:focus-visible) {
       outline: 3px solid var(--germane);
       outline-offset: 2px;
     }
+  }
+
+  &__examples {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0 0.875rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+
+    dt {
+      font-weight: 700;
+    }
+    dd {
+      color: var(--muted);
+    }
+  }
+}
+
+// ==========================================================
+// Begreber (ordliste)
+// ==========================================================
+html {
+  scroll-behavior: smooth; // Blødt hop, når man klikker på linket i toppen
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+.glossary {
+  margin-block-start: clamp(3rem, 8vw, 5rem);
+  padding-block-start: 2.5rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1.5rem; // Lidt luft over overskriften, når man hopper hertil
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  &__intro {
+    margin-block: 0.5rem 2rem;
+    color: var(--muted);
+  }
+
+  &__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 2rem 2.5rem;
+    align-items: start;
+  }
+
+  &__group {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  &__group-title {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  &__item {
+    border-radius: 12px;
+    background: var(--surface);
+
+    // Når den er foldet ud
+    &[open] {
+      box-shadow: inset 0 0 0 2px var(--germane);
+    }
+
+    &[open] .glossary__term::after {
+      rotate: 45deg; // Plusset bliver til et kryds
+    }
+  }
+
+  &__term {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none; // Fjerner standard-trekanten
+
+    &::-webkit-details-marker {
+      display: none; // Fjerner trekanten i Safari
+    }
+
+    &::after {
+      content: "+";
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      line-height: 1;
+      color: var(--germane);
+      transition: rotate 0.2s;
+    }
+
+    &:hover {
+      color: var(--germane);
+    }
+  }
+
+  &__explanation {
+    padding: 0 1rem 1rem;
+    line-height: 1.5;
   }
 }

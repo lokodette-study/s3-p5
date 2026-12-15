@@ -7,7 +7,10 @@ export const WORKING_MEMORY_CAPACITY = 100;
 export const CHART_MAX = 150;
 
 // Germane load over dette tal tæller som "læring"
-export const LEARNING_THRESHOLD = 30;
+export const LEARNING_THRESHOLD = 25; // Sænket fra 30
 
-// Hvor meget hver aktiv støjkilde lægger til
-export const NOISE_WEIGHT = 15;
+// Ekstra støj for hver kilde ud over den første (flere kilder = flere skift)
+export const NOISE_COMBO_PENALTY = 5;
+
+// Så meget germane load skal der til, før hele det nye skema er vokset frem
+export const GERMANE_FOR_FULL_NETWORK = 60;

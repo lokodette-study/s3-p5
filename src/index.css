@@ -4,11 +4,13 @@
 :root {
   /* Basisfarver */
   --ink: #1c2340;
-  --paper: #edf0f7;
+  --paper: #fbfaf6; /* Varm, helt lys "notesbogs"-baggrund */
   --surface: #ffffff;
   --muted: #5d6584;
-  --line: #d5dae8;
+  --line: #dedbd1; /* Varm lysegrå til spor og skillelinjer */
+  --rule: rgba(28, 35, 64, 0.2); /* Tynd, skarp kant på kort */
   --grid: rgba(28, 35, 64, 0.07);
+  --paper-grid: rgba(28, 35, 64, 0.045); /* Millimeterpapir i baggrunden */
 
   /* De tre lag i arbejdshukommelsen */
   --intrinsic: #0e7c7b;
@@ -19,6 +21,7 @@
   /* Skrift */
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace; /* Tal som på et måleinstrument */
 
   font-family: var(--font-body);
   font-size: 17px;
@@ -36,6 +39,11 @@
 
 body {
   margin: 0;
+  /* Svagt ternet papir, som i en laboratorie-notesbog */
+  background-image:
+    linear-gradient(var(--paper-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 h1,

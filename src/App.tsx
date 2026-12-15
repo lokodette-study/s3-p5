@@ -1,42 +1,60 @@
 import { useState } from "react";
 import "./App.scss";
 
+import { AiWorkload } from "./components/AiWorkload";
+import { ApproachDetails } from "./components/ApproachDetails";
 import { ApproachSelector } from "./components/ApproachSelector";
-import { ControlGroup } from "./components/ControlGroup";
+import { Glossary } from "./components/Glossary";
+import { LayerBand } from "./components/LayerBand";
 import { LoadChart } from "./components/LoadChart";
+import { LongTermMemory } from "./components/LongTermMemory";
 import { NoiseSelector } from "./components/NoiseSelector";
 import { ResultSummary } from "./components/ResultSummary";
+import { ScenarioPicker } from "./components/ScenarioPicker";
 import { SliderControl } from "./components/SliderControl";
-import { INITIAL_NOISE } from "./data/options";
+import { StatusPill } from "./components/StatusPill";
+import { NOISE_OPTIONS } from "./data/options";
+import { SCENARIOS } from "./data/scenarios";
 import { calculateCognitiveProfile } from "./logic/calculateCognitiveProfile";
 import { calculateNoise } from "./logic/calculateNoise";
+import { findScenario } from "./logic/findScenario";
+import { getFeedback } from "./logic/getFeedback";
 import { getLearningZone } from "./logic/getLearningZone";
-import type { AIApproach, NoiseState, NoiseType } from "./types/simulator";
+import type { NoiseType, Settings } from "./types/simulator";
 
 function App() {
-  // --- State: det brugeren kan ændre ---
-  const [aiApproach, setAiApproach] = useState<AIApproach>("scaffolding");
-  const [taskDifficulty, setTaskDifficulty] = useState(5);
-  const [priorKnowledge, setPriorKnowledge] = useState(10);
-  const [aiAssistance, setAiAssistance] = useState(30);
-  const [metacognitionLevel, setMetacognitionLevel] = useState(50);
-  const [noiseSources, setNoiseSources] = useState<NoiseState>(INITIAL_NOISE);
+  // --- State: alle indstillinger i ét objekt ---
+  // Vi starter i den første situation ("Rolig dag med ny opgave")
+  const [settings, setSettings] = useState<Settings>(SCENARIOS[0].settings);
 
-  // --- Udregninger: afledt af state, så de skal ikke selv være state ---
-  const profile = calculateCognitiveProfile({
-    taskDifficulty,
-    priorKnowledge,
-    aiAssistance,
-    metacognitionLevel,
-    noise: calculateNoise(noiseSources),
-    aiApproach,
-  });
-  const zone = getLearningZone(profile);
+  // Ændrer én eller flere indstillinger og beholder resten.
+  // Partial<Settings> betyder: et objekt med NOGLE af felterne fra Settings.
+  function update(changes: Partial<Settings>) {
+    setSettings((prev) => ({ ...prev, ...changes }));
+  }
 
   // Slår én støjtype til/fra og beholder resten
   function toggleNoise(type: NoiseType) {
-    setNoiseSources((prev) => ({ ...prev, [type]: !prev[type] }));
+    setSettings((prev) => ({
+      ...prev,
+      noiseSources: { ...prev.noiseSources, [type]: !prev.noiseSources[type] },
+    }));
   }
+
+  // --- Udregninger: afledt af state, så de skal ikke selv være state ---
+  const state = {
+    taskDifficulty: settings.taskDifficulty,
+    priorKnowledge: settings.priorKnowledge,
+    aiAssistance: settings.aiAssistance,
+    metacognitionLevel: settings.metacognitionLevel,
+    aiApproach: settings.aiApproach,
+    noise: calculateNoise(settings.noiseSources),
+  };
+  const profile = calculateCognitiveProfile(state);
+  const zone = getLearningZone(profile);
+  const activeNoise = NOISE_OPTIONS.filter((option) => settings.noiseSources[option.type]);
+  const feedback = getFeedback({ state, profile, zone, activeNoise });
+  const activeScenario = findScenario(settings);
 
   return (
     <div className="app">
@@ -44,52 +62,94 @@ function App() {
         <h1 className="app__title">Hvorfor er det svært lige nu?</h1>
         <p className="app__intro">
           En simulator af kognitiv belastning. Se, hvad der fylder i din
-          arbejdshukommelse, og hvad du selv kan gøre ved det.
+          arbejdshukommelse og hvad du selv kan gøre ved det.{" "}
+          {/* Hopper ned til sektionen med id="begreber" */}
+          <a className="app__glossary-link" href="#begreber">
+            Hvad betyder begreberne?
+          </a>
         </p>
       </header>
 
-      <main className="app__main">
-        <section className="stage" aria-label="Resultat">
-          <LoadChart profile={profile} />
-          <ResultSummary profile={profile} zone={zone} />
-        </section>
+      <ScenarioPicker
+        activeId={activeScenario?.id}
+        onSelect={(scenario) => setSettings(scenario.settings)}
+      />
 
-        <div className="controls">
-          <ControlGroup title="Opgaven" description="Hvor svær er den, og hvad ved du i forvejen?">
+      {/* Modellen læses fra venstre mod højre:
+          indstillinger → scenen (arbejds- og langtidshukommelse) → hvad betyder det? */}
+      <main className="model">
+        <div className="model__controls" aria-label="Indstillinger">
+          <LayerBand
+            layer="germane"
+            name="Germane"
+            description="Læring og forståelse: den indsats, du bruger på at forstå og bygge skemaer."
+            value={profile.germane}>
+            <SliderControl
+              label="Metakognition"
+              value={settings.metacognitionLevel}
+              onChange={(value) => update({ metacognitionLevel: value })}
+            />
+          </LayerBand>
+
+          <LayerBand
+            layer="extraneous"
+            name="Extraneous"
+            description={`Det, der fylder uden at hjælpe dig med at lære. Lige nu: støj ${profile.noiseLoad} + AI ${profile.aiOverhead}.`}
+            value={profile.extraneous}>
+            <ApproachSelector
+              value={settings.aiApproach}
+              onChange={(value) => update({ aiApproach: value })}
+            />
+            <SliderControl
+              label="AI-hjælp"
+              value={settings.aiAssistance}
+              onChange={(value) => update({ aiAssistance: value })}
+            />
+            <NoiseSelector
+              value={settings.noiseSources}
+              noiseLoad={profile.noiseLoad}
+              onToggle={toggleNoise}
+            />
+          </LayerBand>
+
+          <LayerBand
+            layer="intrinsic"
+            name="Intrinsic"
+            description="Opgavens egen sværhed. Den afhænger af, hvor kompleks opgaven er, og hvad du ved i forvejen."
+            value={profile.intrinsic}>
             <SliderControl
               label="Sværhedsgrad"
-              value={taskDifficulty}
-              onChange={setTaskDifficulty}
+              value={settings.taskDifficulty}
+              onChange={(value) => update({ taskDifficulty: value })}
             />
             <SliderControl
               label="Forhåndsviden"
-              value={priorKnowledge}
-              onChange={setPriorKnowledge}
+              value={settings.priorKnowledge}
+              onChange={(value) => update({ priorKnowledge: value })}
             />
-          </ControlGroup>
-
-          <ControlGroup title="Dig" description="Hvor aktivt tjekker du, om du forstår det?">
-            <SliderControl
-              label="Metakognition"
-              value={metacognitionLevel}
-              onChange={setMetacognitionLevel}
-            />
-          </ControlGroup>
-
-          <ControlGroup title="AI" description="Hvordan og hvor meget bruger du AI?">
-            <ApproachSelector value={aiApproach} onChange={setAiApproach} />
-            <SliderControl
-              label="AI-hjælp"
-              value={aiAssistance}
-              onChange={setAiAssistance}
-            />
-          </ControlGroup>
-
-          <ControlGroup title="Omgivelser" description="Hvad forstyrrer dig lige nu?">
-            <NoiseSelector value={noiseSources} onToggle={toggleNoise} />
-          </ControlGroup>
+          </LayerBand>
         </div>
+
+        {/* Scenen: simulatorens "motor" */}
+        <section className="scene" aria-label="Simulator">
+          <StatusPill zone={zone} totalLoad={profile.totalLoad} />
+          <div className="scene__models">
+            <div className="scene__memory">
+              <p className="scene__label">Arbejdshukommelse</p>
+              <LoadChart profile={profile} />
+            </div>
+            <LongTermMemory priorKnowledge={settings.priorKnowledge} germane={profile.germane} />
+          </div>
+        </section>
+
+        <aside className="model__result" aria-label="Hvad betyder det?">
+          <ResultSummary zone={zone} feedback={feedback} />
+          <ApproachDetails approach={settings.aiApproach} />
+          <AiWorkload aiOverhead={profile.aiOverhead} />
+        </aside>
       </main>
+
+      <Glossary />
     </div>
   );
 }
