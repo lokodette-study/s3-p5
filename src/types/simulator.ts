@@ -44,7 +44,7 @@ export interface CognitiveProfile {
 export interface SimulatorState {
   taskDifficulty: number; // 0 - 100: Hvor kompliceret er selve opgaven?
   priorKnowledge: number; // 0 - 100: Hvor meget forhåndsviden / schemas har brugeren?
-  aiAssistance: number; // 0 - 100: Hvor meget hjælper / overtager AI?
+  // Fjernet, da det ikke var logiosk at have med: aiAssistance: number; // 0 - 100: Hvor meget hjælper / overtager AI?
   metacognitionLevel: number; // 0 - 100: Hvor aktivt vurderer, forstår og tjekker brugeren?
   noise: number; // 0 - 145: Samlet vægtet støj + tillæg for flere kilder
   aiApproach: AIApproach; // Hvilken af de tre hovedtilstande er aktiv?
@@ -69,3 +69,7 @@ export interface Scenario {
   description: string;
   settings: Settings;
 }
+
+//Breadcrumbs
+// De sider, appen kan vise
+export type Page = "landing" | "simulator" | "glossary";

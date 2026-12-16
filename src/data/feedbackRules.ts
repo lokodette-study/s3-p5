@@ -97,7 +97,6 @@ export const FEEDBACK_RULES: FeedbackRule[] = [
     zones: ALL_ZONES,
     applies: ({ state }) =>
       state.aiApproach === "displacement" &&
-      state.aiAssistance >= 50 &&
       state.metacognitionLevel < 50,
     message: () =>
       "AI laver meget af arbejdet, og du tjekker det ikke rigtig. Så bruger du kræfter på kode, du ikke forstår. Læs AI's svar igennem, og forklar det med dine egne ord.",
