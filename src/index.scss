@@ -3,20 +3,22 @@
    //========================================================== */
 :root {
   /* Basisfarver */
-  --ink: #1c2340;
-  --paper: #fbfaf6; /* Varm, helt lys "notesbogs"-baggrund */
-  --surface: #ffffff;
-  --muted: #5d6584;
-  --line: #dedbd1; /* Varm lysegrå til spor og skillelinjer */
-  --rule: rgba(28, 35, 64, 0.2); /* Tynd, skarp kant på kort */
-  --grid: rgba(28, 35, 64, 0.07);
-  --paper-grid: rgba(28, 35, 64, 0.045); /* Millimeterpapir i baggrunden */
+  --color-text: #1c2340;
+  --color-text-muted: #5d6584;
+  --color-bg: #fbfaf6; /* Varm, helt lys "notesbogs"-baggrund */
+  --color-bg-card: #a4c0d4;
+  --color-bg-grid: rgba(150, 9, 32, 0.09);  
+  --color-chart-grid: rgba(28, 35, 64, 0.07);
+  /*Millimeterpapir i baggrunden */
+  --color-divider: #dedbd1; /* Varm lysegrå til spor og skillelinjer */
+  --color-border: rgba(28, 35, 64, 0.2); /* Tynd, skarp kant på kort */
+
 
   /* De tre lag i arbejdshukommelsen */
-  --intrinsic: #0e7c7b;
-  --extraneous: #e39b2d;
-  --germane: #6550e0;
-  --overload: #e5484d;
+  --color-intrinsic: #0e7c7b;
+  --color-extraneous: #e39b2d;
+  --color-germane: #6550e0;
+  --color-overload: #e5484d;
 
   /* Skrift */
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
@@ -27,8 +29,8 @@
   font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.5;
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--color-text);
+  background: var(--color-bg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -38,12 +40,18 @@
   box-sizing: border-box;
 }
 
+.sidebar {
+  position: sticky;
+  top: 10px;
+  background: var(--color-bg-card);
+}
+
 body {
   margin: 0;
   /* Svagt ternet papir, som i en laboratorie-notesbog */
   background-image:
-    linear-gradient(var(--paper-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--paper-grid) 1px, transparent 1px);
+    linear-gradient(var(--color-bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-bg-grid) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -64,7 +72,7 @@ button {
 
 /* Tydelig fokusmarkering, når man bruger tastatur */
 :focus-visible {
-  outline: 3px solid var(--germane);
+  outline: 3px solid var(--color-germane);
   outline-offset: 2px;
 }
 
