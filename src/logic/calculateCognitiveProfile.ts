@@ -17,6 +17,7 @@ export function calculateCognitiveProfile(
   const {
     taskDifficulty,
     priorKnowledge,
+    aiAssistance,
     metacognitionLevel,
     noise,
     aiApproach,
