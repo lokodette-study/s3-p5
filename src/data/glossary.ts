@@ -93,7 +93,7 @@ export const GLOSSARY: GlossaryGroup[] = [
       {
         term: "Resistance",
         explanation:
-          "Høj menneskelig involvering. Du læser selv koden og bruger primært AI til at bekræfte det, du selv har forstået.",
+          "Du gør næsten alt arbejdet selv uden AI. Det kræver meget energi. Høj menneskelig involvering. Du læser selv koden og bruger primært AI til at bekræfte det, du selv har forstået.",
       },
       {
         term: "Scaffolding",

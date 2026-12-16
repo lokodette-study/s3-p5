@@ -1,5 +1,5 @@
 // ==========================================================
-// Variabler kun til SCSS
+// Variabler kun til SCSS / simulatorens styling
 // ==========================================================
 $glass-width: 168px;
 $glass-height: 400px; // Bægerets højde i scenen
@@ -46,8 +46,6 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
   }
 }
 
-
-
 // ==========================================================
 // Situationer: kompakte chips med ikon
 // ==========================================================
@@ -78,7 +76,10 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
     background: var(--surface);
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
 
     &:hover {
       border-color: var(--ink);
@@ -277,7 +278,9 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
     font-size: 1.0625rem;
     font-weight: 700;
     color: var(--pill-color);
-    transition: background-color 0.3s, color 0.3s;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
 
     &[data-zone="overloadedLearning"] {
       --pill-color: #8a5a10; // Mørkere rav, så teksten er let at læse
@@ -587,8 +590,6 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
   }
 }
 
-
-
 // ---------- Langtidshukommelsen ----------
 .ltm {
   width: 230px;
@@ -663,7 +664,10 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
       stroke-dasharray: none;
       stroke-linecap: round;
       // Tykkelse og synlighed kommer fra React (style), så stien kan "trædes fast"
-      transition: stroke 0.3s, stroke-width 0.4s, opacity 0.4s;
+      transition:
+        stroke 0.3s,
+        stroke-width 0.4s,
+        opacity 0.4s;
     }
     &.is-on.is-new {
       stroke: var(--germane);
@@ -678,7 +682,9 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
   &__node {
     transform-box: fill-box; // Så scale vokser ud fra prikkens midte
     transform-origin: center;
-    transition: fill 0.3s, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+    transition:
+      fill 0.3s,
+      transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 
     &--off {
       fill: var(--surface);
@@ -729,8 +735,6 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
     }
   }
 }
-
-
 
 // ---------- Slider ----------
 .slider {
@@ -794,8 +798,6 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
   }
 }
 
-
-
 // ---------- AI-tilgang: tre knapper under hinanden ----------
 .approach {
   display: grid;
@@ -817,7 +819,9 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
     background: transparent;
     text-align: start;
     cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
 
     &:hover {
       background: rgba(28, 35, 64, 0.06);
@@ -838,7 +842,6 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
     opacity: 0.75;
   }
 }
-
 
 // ---------- Støj: sammenfoldet menu ----------
 .noise {
@@ -904,7 +907,9 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
     background: var(--surface);
     cursor: pointer;
     user-select: none;
-    transition: background-color 0.2s, border-color 0.2s;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
 
     &:hover {
       border-color: var(--ink);

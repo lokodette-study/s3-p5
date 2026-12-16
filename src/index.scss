@@ -1,6 +1,6 @@
 /* ==========================================================
-   Grundopsætning: farver, skrift og nulstilling
-   ========================================================== */
+   //Grundopsætning: farver, skrift og nulstilling
+   //========================================================== */
 :root {
   /* Basisfarver */
   --ink: #1c2340;
@@ -21,7 +21,8 @@
   /* Skrift */
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace; /* Tal som på et måleinstrument */
+  --font-mono:
+    "IBM Plex Mono", ui-monospace, monospace; /* Tal som på et måleinstrument */
 
   font-family: var(--font-body);
   font-size: 17px;
