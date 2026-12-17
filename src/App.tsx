@@ -2,7 +2,7 @@
 // efter et mønster, AI (Claude) viste og forklarede. Valget af løsning
 // (React-state frem for flere HTML-sider) er Lottes eget.
 
-import { Breadcrumbs } from "./components/Breadcrumbs";
+
 import type { Page } from "./types/simulator";
 import { useState } from "react"; // ① henter useState fra React
 import LandingPage from "./LandingPage";
@@ -11,20 +11,9 @@ import { Glossary } from "./components/Glossary";
 
 function App() {
   const [page, setPage] = useState<Page>("landing");
-  // Husker siden, man kom fra
-  const [previousPage, setPreviousPage] = useState<Page>("landing");
-
-  // Skifter side og husker, hvor man var
-  function goTo(next: Page) {
-    setPreviousPage(page);
-    setPage(next);
-  }
-
-  // Hvor fører "Tilbage" hen?
-  let backTo: Page | undefined;
-  if (page === "glossary") backTo = previousPage;
-  if (page === "simulator") backTo = "landing";
-
+function goTo(next: Page) {
+  setPage(next);
+}
   // Vælg sidens indhold
   let content;
   if (page === "landing") {
@@ -37,10 +26,11 @@ function App() {
 
   return (
     <>
-      <Breadcrumbs page={page} onNavigate={goTo} backTo={backTo} />
+      
       {content}
     </>
   );
+  
 }
 
 export default App;

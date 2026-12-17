@@ -251,6 +251,10 @@ Brug disse regler, når du giver feedback på min kode.
 
 Tekster og tal skal ikke skrives direkte i komponenterne.
 
+- Reglen gælder alt, jeg selv skal kunne rette: overskrifter, brødtekst, knaptekster, labels, kildehenvisninger og landingssidens tekster.
+- Teksterne samles i src/data/ efter samme mønster som glossary.ts.
+- Du skal pege på tekster, der stadig står direkte i en komponent, når du giver feedback.
+
 ### Styling
 
 Kun SCSS.

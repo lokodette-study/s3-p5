@@ -1,86 +1,128 @@
-//LandingPage.scss, så den kun skal indeholde det, der er særligt for landingssiden: .hero, .sidebar, .fase, .prompt osv.
+// LandingPage.scss – kun styling, der er særlig for landingssiden
 
-.layout
-{
-    display: flex;
+.layout {
+  display: flex;
+  flex-direction: column;
+}
 
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr;
+  align-items: start;
+  gap: 2rem;
 }
 
 
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 3rem;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1440px;
+}
 
-button { 
-    padding: 10px 20px;
-    background-color: #0066cc;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
+nav a {
+  position: relative;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 
-  // Modifier: Gør knappen fuld bredde (f.eks. <button class="btn btn--full">)
-  &--full {
-    display: flex;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: var(--color-accent);
+    transition: width 0.25s ease;
+  }
+
+  &:hover::after {
     width: 100%;
   }
-
-  // Modifier: Skjul knappen
-  &--hidden {
-    display: none;
-  }
-
 }
 
-.cols {
+nav ul {
   display: flex;
-  justify-content: center;
-  align-items: center;
   gap: 2rem;
-}
-
-.cols {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 2rem;
-}
-
-.hero{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 50px;
-    margin: 20px;
-}
-
-.sidebar {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 10px;
-        margin: 20px;
-
-
-}
-
-.sidebar ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
   list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-//}
-//.site-title {
+.site-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
 
-//}
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
 
-.card-container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+.lead {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
 
-  .card {
-   // @include flex-center; // Indsætter display: flex og centrering
-    
-    &.hidden {
-      display: none; // Skjuler kortet, hvis det har klassen .skjult
-    }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+
+  &:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    background: var(--color-bg-card);
+    padding: 0.75rem 1rem;
   }
+}
+
+main {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+main p {
+  max-width: 75ch;
+  line-height: 1.7;
+}
+
+ //kilder
+main em {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+main > section {
+  margin-bottom: 4rem;
+}
+
+
+
+//MOBIL >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
   }
+
+  nav ul {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+}
