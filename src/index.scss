@@ -1,26 +1,29 @@
+/*Best practice i en SCSS-fil er fra generelt til specifikt:
+
+Variabler (:root)
+Nulstilling (*)
+Elementer (body, h1)
+Komponenter (.sidebar, altså din header)
+Hjælpeklasser og @media*/
+
 /* ==========================================================
    //Grundopsætning: farver, skrift og nulstilling
    //========================================================== */
 :root {
   /* Basisfarver */
-  --color-text: #1c2340;
-  --color-text-muted: #5d6584;
-  --color-bg: #fbfaf6; /* Varm, helt lys "notesbogs"-baggrund */
-  --color-bg-card: #a4c0d4;
-  --color-bg-grid: rgba(150, 9, 32, 0.09);  
-  --color-chart-grid: rgba(28, 35, 64, 0.07);
-  /*Millimeterpapir i baggrunden */
-  --color-divider: #dedbd1; /* Varm lysegrå til spor og skillelinjer */
-  --color-border: rgba(28, 35, 64, 0.2); /* Tynd, skarp kant på kort */
+  --color-text: #141726;
+  --color-text-muted: #525870;
+  --color-bg: #8a8a8a; /* Varm, helt lys "notesbogs"-baggrund */
+  --color-bg-card: #f8f6f0;
+  --color-bg-grid: rgba(20, 23, 38, 0.04);
+  --color-chart-grid: rgba(20, 23, 38, 0.08); /* Millimeterpapir i baggrunden */
+  --color-divider: #e2dfd5; /* Varm lysegrå til spor og skillelinjer */
+  --color-border: rgba(20, 23, 38, 0.16); /* Tynd, skarp kant på kort */
 
+  --color-intrinsic: #0f766e;
+  --color-extraneous: #d95d39;
+  --color-germane: #4f46e5;
 
-  /* De tre lag i arbejdshukommelsen */
-  --color-intrinsic: #0e7c7b;
-  --color-extraneous: #e39b2d;
-  --color-germane: #6550e0;
-  --color-overload: #e5484d;
-
-  /* Skrift */
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
   --font-mono:
@@ -42,17 +45,27 @@
 
 .sidebar {
   position: sticky;
-  top: 10px;
+  top: 0;
   background: var(--color-bg-card);
 }
 
 body {
+  font-family: --font-body;
   margin: 0;
   /* Svagt ternet papir, som i en laboratorie-notesbog */
   background-image:
     linear-gradient(var(--color-bg-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--color-bg-grid) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: 4rem;
+}
+
+h2 {
+  font-family: var(--font-display);
 }
 
 h1,

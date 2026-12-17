@@ -189,10 +189,10 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
   border-radius: 50%;
   background: var(--color-intrinsic);
 
-  &--color-extraneous {
+  &--extraneous {
     background: var(--color-extraneous);
   }
-  &--color-germane {
+  &--germane {
     background: var(--color-germane);
   }
 }
@@ -521,13 +521,13 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
     flex-shrink: 0;
     transition: height 0.45s cubic-bezier(0.3, 1.3, 0.5, 1); // Lille "skvulp"
 
-    &--color-intrinsic {
+    &--intrinsic {
       background: var(--color-intrinsic);
     }
-    &--color-extraneous {
+    &--extraneous {
       background: var(--color-extraneous);
     }
-    &--color-germane {
+    &--germane {
       background: var(--color-germane);
     }
     // AI's nye arbejdsbyrde: rav-striber, så den ligner støj, men kan skelnes

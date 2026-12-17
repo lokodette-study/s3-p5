@@ -1,1 +1,86 @@
 //landing.scss, så den kun skal indeholde det, der er særligt for landingssiden: .hero, .sidebar, .fase, .prompt osv.
+
+.layout
+{
+    display: flex;
+    
+}
+
+
+
+button { 
+    padding: 10px 20px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+
+  // Modifier: Gør knappen fuld bredde (f.eks. <button class="btn btn--full">)
+  &--full {
+    display: flex;
+    width: 100%;
+  }
+
+  // Modifier: Skjul knappen
+  &--hidden {
+    display: none;
+  }
+
+}
+
+.cols {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+.cols {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    margin: 20px;
+}
+
+.sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+        margin: 20px;
+
+
+}
+
+.sidebar ul {
+  display: flexwrap;
+  flex-wrap: wrap;
+  gap: 5px;
+  list-style: none;
+}
+
+//}
+//.site-title {
+
+//}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+  .card {
+   // @include flex-center; // Indsætter display: flex og centrering
+    
+    &.hidden {
+      display: none; // Skjuler kortet, hvis det har klassen .skjult
+    }
+  }
+  }
