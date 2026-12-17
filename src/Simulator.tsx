@@ -3,7 +3,7 @@
 // kopieringsfejl. Indholdet er ikke ændret.
 
 import { useState } from "react";
-import "./App.scss";
+import "./Simulator.scss";
 import { AiWorkload } from "./components/AiWorkload";
 import { ApproachDetails } from "./components/ApproachDetails";
 import { ApproachSelector } from "./components/ApproachSelector";

@@ -179,7 +179,7 @@ Vis gerne dataflowet visuelt.
 
 Eksempel:
 
-`App.tsx → Landing.tsx → Button`
+`Simulator.tsx → LandingPage.tsx → Button`
 
 Forklar hvert led, før vi ændrer flere filer.
 
@@ -255,8 +255,8 @@ Tekster og tal skal ikke skrives direkte i komponenterne.
 
 Kun SCSS.
 - BEM-klasser.( SCSS-variabler står øverst.)
-- `App.scss` = simulatoren 
-- `landing.scss` = kun landingssiden.
+- `Simulator.scss` = simulatoren
+- `LandingPage.scss` = kun landingssiden.
 - `index.scss` = basisvariabler der gælder på alle sider
 - Ingen Tailwind.
 - Ingen CSS-in-JS eller andre stylingbiblioteker.

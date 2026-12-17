@@ -5,7 +5,7 @@
 import { Breadcrumbs } from "./components/Breadcrumbs";
 import type { Page } from "./types/simulator";
 import { useState } from "react"; // ① henter useState fra React
-import Landing from "./Landing";
+import LandingPage from "./LandingPage";
 import Simulator from "./Simulator";
 import { Glossary } from "./components/Glossary";
 
@@ -28,7 +28,7 @@ function App() {
   // Vælg sidens indhold
   let content;
   if (page === "landing") {
-    content = <Landing onStart={() => goTo("simulator")} />;
+    content = <LandingPage onStart={() => goTo("simulator")} />;
   } else if (page === "glossary") {
     content = <Glossary />;
   } else {

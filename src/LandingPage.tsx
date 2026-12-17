@@ -2,11 +2,11 @@
 // (class -> className, kommentarer, lukkede tags, <pre> med backticks).
 // onStart-prop og startknap er indsat af Lotte efter AI'ens forklaring.
 
-import "./landing.scss";
+import "./LandingPage.scss";
 
 // Landingssiden: konteksten, før man går til simulatoren.
 // Kopiér-knapperne virker ikke endnu – de bliver til <CopyButton /> senere.
-function Landing({ onStart }: { onStart: () => void }) {
+function LandingPage({ onStart }: { onStart: () => void }) {
   return (
     <>
       <a className="skip-link" href="#indhold">
@@ -109,4 +109,4 @@ function Landing({ onStart }: { onStart: () => void }) {
   
 }
 
-export default Landing;
+export default LandingPage;

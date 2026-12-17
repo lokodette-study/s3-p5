@@ -1,9 +1,9 @@
-//landing.scss, så den kun skal indeholde det, der er særligt for landingssiden: .hero, .sidebar, .fase, .prompt osv.
+//LandingPage.scss, så den kun skal indeholde det, der er særligt for landingssiden: .hero, .sidebar, .fase, .prompt osv.
 
 .layout
 {
     display: flex;
-    
+
 }
 
 
@@ -52,7 +52,7 @@ button {
 
 .sidebar {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 10px;
         margin: 20px;
 
@@ -60,7 +60,7 @@ button {
 }
 
 .sidebar ul {
-  display: flexwrap;
+  display: flex;
   flex-wrap: wrap;
   gap: 5px;
   list-style: none;
