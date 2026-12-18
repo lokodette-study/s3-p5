@@ -10,9 +10,7 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
 // Sidens ramme
 // ==========================================================
 .app {
-  max-width: 1440px; // Fylder mere af bredden
-  margin-inline: auto;
-  padding: clamp(1rem, 2.5vw, 2rem) clamp(1rem, 4vw, 2.5rem) 4rem;
+ padding-block: clamp(1rem, 2.5vw, 2rem) 4rem;
 
   &__header {
     max-width: 100%;
@@ -21,11 +19,10 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
 
   &__title {
     font-family: var(--font-display);
-    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    // Samme karakter som overskriften på forsiden (Hero.scss)
+    font-size: clamp(2.3rem, 5vw, 3.5rem);
     font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.035em;
-    font-variation-settings: "wdth" 85; // Lidt smallere bogstaver
+    line-height: 1.05;
   }
 
   &__glossary-link {
@@ -40,8 +37,10 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
   }
 
   &__intro {
-    margin-block-start: 0.5rem;
-    font-size: 1rem;
+    max-width: 65ch;
+    margin-block-start: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
     color: var(--color-text-muted);
   }
 }
@@ -122,19 +121,24 @@ $wide: 1280px; // Fra denne bredde står resultatet til højre for modellen
     align-items: start;
   }
 
-  @media (min-width: $wide) {
-    grid-template-columns: minmax(18rem, 22rem) auto minmax(0, 1fr);
-    grid-template-areas: "controls scene result";
-  }
+@media (min-width: $wide) {
+grid-template-columns:
+  minmax(20rem, 22rem)
+  minmax(32rem, 1.6fr)
+  minmax(18rem, 1fr);
+
+  grid-template-areas: "controls scene result";
+  align-items: start;
+}
 
   &__controls {
-    grid-area: controls;
-    display: grid;
-    padding: 0.25rem 1.25rem;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    background: var(--color-bg-card);
-  }
+  grid-area: controls;
+  display: grid;
+  padding: 0.25rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg-card);
+}
 
   &__result {
     grid-area: result;

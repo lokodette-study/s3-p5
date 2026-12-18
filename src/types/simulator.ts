@@ -73,3 +73,26 @@ export interface Scenario {
 //Breadcrumbs
 // De sider, appen kan vise
 export type Page = "landing" | "simulator" | "glossary";
+
+// Id'erne på sektionerne på landingssiden (bruges af menuen og scroll)
+export type SectionId = "problem" | "cognitive-load" | "aiLearning";
+
+export type NavItem = { label: string; sectionId: SectionId };
+
+// Ordene i hero-billedet, som de står i landingPageContent.ts
+export type HeroWordGroups = {
+  concepts: string[]; // cognitive load og læring
+  tech: string[]; // AI, frontend og kode
+  signs: string[]; // binære tal, fejlkoder og tegn
+};
+
+// Ét ord med tilfældig placering (beregnet i logic/scatterHeroWords.ts)
+export type HeroWord = {
+  text: string;
+  accent: boolean;
+  x: number; // procent fra venstre
+  y: number; // procent fra toppen
+  rotate: number; // grader, aldrig på hovedet
+  size: number; // rem
+  opacity: number;
+};

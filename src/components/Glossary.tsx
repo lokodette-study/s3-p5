@@ -5,7 +5,7 @@ import { GLOSSARY } from "../data/glossary";
 // så vi behøver ingen useState her, og det virker også med tastatur.
 export function Glossary() {
   return (
-    <section className="glossary" id="begreber" aria-labelledby="begreber-titel">
+    <section className="glossary container" id="begreber" aria-labelledby="begreber-titel">
       <h2 id="begreber-titel" className="glossary__title">
         Begreber
       </h2>

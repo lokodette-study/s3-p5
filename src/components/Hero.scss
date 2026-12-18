@@ -1,13 +1,32 @@
-
 .hero {
   display: grid;
+  width: 100%;
+  max-width: none;
+  height: 65svh;
+padding-inline: max(
+  var(--container-padding),
+  calc((100% - var(--container-max)) / 2 + var(--container-padding))
+);
   grid-template-columns: 3fr 2fr;
   gap: 4rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 4rem 2rem;
+  padding-block: 4rem;
   overflow: hidden;
   border-bottom: 1px solid var(--color-border);
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 20, 35, 0.35);
+    z-index: -1;
+  }
 
   &__content {
     max-width: 650px;
@@ -15,7 +34,7 @@
 
   &__eyebrow {
     margin-bottom: 1.5rem;
-    color: var(--color-text-muted);
+    color: var(--color-hero-text);
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.15em;
@@ -23,62 +42,48 @@
 
   &__title {
     margin-bottom: 1.5rem;
-    color: var(--color-text);
+    color: var(--color-hero-text);
     font-family: var(--font-display);
     font-size: clamp(2.5rem, 5vw, 4.5rem);
     line-height: 1.05;
   }
 
   &__highlight {
-    color: var(--color-accent);
+    color: var(--color-hero-accent);
   }
 
   &__description {
     max-width: 480px;
-    color: var(--color-text-muted);
+    color: var(--color-hero-text);
     font-size: 1.2rem;
     line-height: 1.6;
   }
 
+  // Ordene ligger som et lag over hele billedet, bag overskriften.
+  // Hvert ord får sin placering, drejning, størrelse og gennemsigtighed
+  // som CSS-variabler fra Hero.tsx (beregnet i logic/scatterHeroWords.ts).
   &__word-art {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    min-height: 220px;
-    max-height: 400px;
-    gap: 0.8rem;
-    align-items: center;
-    transform: rotate(-8deg);
-    mask-image: radial-gradient(
-      ellipse,
-      black 35%,
-      transparent 75%
-    );
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
   }
 
   &__word {
-    color: var(--color-text);
-    font-family: var(--font-display);
-    font-size: clamp(1rem, 2vw, 1.8rem);
-    font-weight: 800;
-    text-align: center;
-    opacity: 0.65;
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    // translate placerer ordets midte i punktet, rotate drejer om midten
+    transform: translate(-50%, -50%) rotate(var(--rotate));
+    color: var(--color-hero-text);
+    font-family: var(--font-mono);
+    font-size: calc(var(--size) * 1rem);
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: var(--opacity);
 
-    &:nth-child(3n) {
-      color: var(--color-accent);
-      opacity: 0.9;
-    }
-
-    &:nth-child(4n) {
-      font-size: 0.75rem;
-      opacity: 0.25;
-    }
-
-    &:nth-child(5n) {
-      transform: scale(1.2);
-    }
-
-    &:nth-child(7n) {
-      letter-spacing: 0.12em;
+    &--accent {
+      color: var(--color-hero-accent);
     }
   }
 }
@@ -88,15 +93,13 @@
   .hero {
     grid-template-columns: 1fr;
     gap: 2rem;
-    padding: 3rem 1.25rem;
-
+    padding-block: 3rem;
     &__title {
       font-size: clamp(2.3rem, 9vw, 3.5rem);
     }
 
-    &__word-art {
-      max-width: 500px;
-      margin: 0 auto;
+    &__word {
+      font-size: calc(var(--size) * 0.8rem);
     }
   }
 }

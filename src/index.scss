@@ -25,6 +25,13 @@ Hjælpeklasser og @media*/
   --color-extraneous: #d95d39;
   --color-germane: #4f46e5;
 
+  --color-hero-text: #ffffff;
+  --color-hero-accent: #ff9aaf;
+
+    /* Fælles layout */
+  --container-max: 1280px;
+  --container-padding: clamp(1rem, 4vw, 2.5rem);
+
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
   --font-mono:
@@ -38,20 +45,48 @@ Hjælpeklasser og @media*/
   -webkit-font-smoothing: antialiased;
 }
 
+/* RESET ----------------------*/
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
 body {
   font-family: var(--font-body);
   margin: 0;
+
+  
   /* Svagt ternet papir, som i en laboratorie-notesbog */
   background-image:
     linear-gradient(var(--color-bg-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--color-bg-grid) 1px, transparent 1px);
   background-size: 24px 24px;
+  background-size: cover;
+  background-position: center;
 }
 
 h1 {
@@ -91,6 +126,15 @@ button {
   outline: 3px solid var(--color-germane);
   outline-offset: 2px;
 }
+
+/* Fælles container til alle sider */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
 
 /* Skjuler noget visuelt, men skærmlæsere kan stadig læse det */
 .visually-hidden {

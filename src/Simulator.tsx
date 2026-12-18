@@ -61,17 +61,16 @@ function Simulator({ onShowGlossary }: { onShowGlossary: () => void }) {  // ---
   const activeScenario = findScenario(settings);
 
   return (
-    <div className="app">
+    <div className="app container">
       <header className="app__header">
         <h1 className="app__title">Hvorfor er det svært lige nu?</h1>
         <p className="app__intro">Din arbejdshukommelse har en grænse. Få overblik over, hvad der stjæler din mentale energi og find ud af hvordan du nemt skaber plads til reel læring.
-          Din arbejdshukommelse har en grænse. Se, hvad der skaber støj i hovedet og stjæler din mentale energi og find ud af hvordan du giver hjernen ro til faktisk at huske det, du lærer, så du kan lave andet end lektier.
+          Din arbejdshukommelse har en grænse. Se, hvad der skaber støj i hovedet og stjæler din mentale energi og find ud af hvordan du giver hjernen ro til faktisk at huske det, du lærer, så du kan lave andet end lektier.</p>
+
   
 
         <p className="instructions">Tænk på en opgave, der drillede eller et nyt emne, du vil mestre – som fx JavaScript eller et nyt AI-værktøj. 
-    Justér på parametrene herunder for at se, hvordan din <strong>kognitive belastning</strong> reagerer, når du fx deler stoffet op i mindre bidder, fjerner forstyrrelser eller tager pauser.
-      </p>{" "}
-        </p>
+    Justér på parametrene herunder for at se, hvordan din <strong>kognitive belastning</strong> reagerer, når du fx deler stoffet op i mindre bidder, fjerner forstyrrelser eller tager pauser.</p>
         <button type="button" className="app__glossary-link" onClick={onShowGlossary}>Se alle begreber</button>
       </header>
 
